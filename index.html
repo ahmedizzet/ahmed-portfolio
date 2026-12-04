@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Izzet Mohammed — Full-Stack Developer (Next.js, TypeScript & Flutter)</title>
+    <meta name="description" content="Full-stack developer in Cairo building web and mobile products with Next.js, TypeScript, Supabase and Flutter. Selected work: Wheelz, Mazrai and more.">
+    <meta name="theme-color" content="#181C14">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ahmed Izzet Mohammed — Full-Stack Developer">
+    <meta property="og:description" content="Web and mobile products built end to end with Next.js, TypeScript, Supabase and Flutter.">
+    <meta property="og:image" content="assets/og-cover.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181C14'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='24' font-weight='700' text-anchor='middle' fill='%23EEC278'%3EAIM%3C/text%3E%3C/svg%3E">
+    <!-- Distinctive Editorial & Technical Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Prevent theme flash before initial paint
+        (function () {
+            try {
+                const stored = localStorage.getItem('ai_portfolio_theme');
+                if (stored === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        @media print {
+            #main-nav-wrapper,
+            #toast-container,
+            .fixed,
+            footer {
+                display: none !important;
+            }
+            body {
+                background: #fff !important;
+                color: #181C14 !important;
+            }
+            main {
+                max-width: none !important;
+                padding: 0 !important;
+            }
+            section {
+                break-inside: avoid;
+            }
+        }
+        /* Architectural subtle grid texture for Dark & Light modes */
+        html.dark body {
+            background-color: #181C14;
+            color: #E7E5DC;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        html:not(.dark) body {
+            background-color: #F4F5F0;
+            color: #181C14;
+            background-image: radial-gradient(rgba(24, 28, 20, 0.055) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        html:not(.dark) {
+            color-scheme: light;
+        }
+        html:not(.dark) ::selection {
+            background: #EEC278;
+            color: #0A0C08;
+        }
+        html:not(.dark) .bg-white,
+        html:not(.dark) .bg-slate-50 {
+            background-color: #FAFBF7;
+        }
+        html:not(.dark) .bg-slate-100,
+        html:not(.dark) .bg-slate-200\/70 {
+            background-color: #E7E9DF;
+        }
+        html:not(.dark) .border-slate-200,
+        html:not(.dark) .border-slate-300,
+        html:not(.dark) .divide-slate-200 {
+            border-color: #D4D7CA;
+        }
+        html:not(.dark) .text-slate-500 {
+            color: #686D60;
+        }
+        html:not(.dark) .text-slate-600 {
+            color: #555B4F;
+        }
+        html:not(.dark) .text-slate-700,
+        html:not(.dark) .text-slate-800,
+        html:not(.dark) .text-slate-900 {
+            color: #181C14;
+        }
+        .screenshot-preview-frame,
+        .screenshot-gallery-frame {
+            border: 1px solid #D4D7CA;
+            background: #E7E9DF;
+        }
+        html.dark .screenshot-preview-frame,
+        html.dark .screenshot-gallery-frame {
+            border-color: #30352A;
+            background: #0A0C08;
+        }
+        .screenshot-preview-frame {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 2px rgba(24, 28, 20, 0.08);
+            transition: border-color 150ms ease;
+        }
+        .screenshot-preview-frame:hover,
+        .screenshot-gallery-frame:hover {
+            border-color: rgba(238, 194, 120, 0.6);
+        }
+        .screenshot-preview-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+        }
+        .screenshot-gallery-frame {
+            position: relative;
+            display: flex;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: zoom-in;
+            transition: border-color 150ms ease;
+        }
+        .screenshot-gallery-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 0.375rem;
+            object-fit: contain;
+        }
+        .screenshot-viewer-frame {
+            overflow: hidden;
+            padding: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            background: #181C14;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .screenshot-viewer-image {
+            display: block;
+            width: 100%;
+            max-height: 76vh;
+            border-radius: 0.5rem;
+            background: #0A0C08;
+            object-fit: contain;
+        }
+        html:not(.dark) .text-signal-teal,
+        html:not(.dark) .hover\:text-signal-teal:hover {
+            color: #9A7438;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html.dark ::-webkit-scrollbar-track { background: #181C14; }
+        html.dark ::-webkit-scrollbar-thumb { background: #0A0C08; border-radius: 4px; }
+        html.dark ::-webkit-scrollbar-thumb:hover { background: #EEC278; }
+        html:not(.dark) ::-webkit-scrollbar-track { background: #F4F5F0; }
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #B7BBAA; border-radius: 4px; }
+        html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #9A7438; }
+        #main-nav-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 40;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding-top: 0;
+            transition: padding 350ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #main-nav {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            padding: 1rem 2rem;
+            border: 0;
+            border-bottom: 1px solid rgba(24, 28, 20, 0.10);
+            border-radius: 0;
+            background: rgba(250, 251, 247, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        html.dark #main-nav {
+            background: rgba(24, 28, 20, 0.72);
+        }
+        #main-nav-wrapper.scrolled {
+            padding-top: 1rem;
+        }
+        #main-nav.scrolled {
+            width: 92%;
+            max-width: 78rem;
+            border: 1px solid rgba(24, 28, 20, 0.16);
+            border-radius: 9999px;
+            background: rgba(250, 251, 247, 0.96);
+            box-shadow: 0 12px 40px rgba(24, 28, 20, 0.10);
+        }
+        html.dark #main-nav.scrolled {
+            background: rgba(10, 12, 8, 0.92);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        @media (max-width: 640px) {
+            #main-nav {
+                padding: 0.85rem 1rem;
+            }
+            #main-nav.scrolled {
+                width: calc(100% - 1rem);
+            }
+        }
+    </style>
+    <!-- Compiled Tailwind (see tailwind.config.js) -->
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="font-sans antialiased selection:bg-signal-500 selection:text-obsidian-950 overflow-x-hidden relative transition-colors duration-200">
+
+    <!-- Subtle Ambient Emerald/Teal Glow -->
+    <div aria-hidden="true" class="pointer-events-none fixed top-[-14rem] left-1/2 -translate-x-1/2 w-[56rem] h-[28rem] rounded-full bg-gradient-to-b from-signal-500/[0.09] via-signal-teal/[0.04] to-transparent blur-3xl -z-10"></div>
+
+    <!-- Non-Blocking Toast Container -->
+    <div id="toast-container" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- Floating WhatsApp Action Button (@a7med_izzet) -->
+    <a href="https://wa.me/201080345871?text=Hi%20Ahmed%2C%20I%20reviewed%20your%20engineering%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp (@a7med_izzet)"
+       class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-obsidian-950 p-3.5 sm:px-4 sm:py-3 shadow-lg shadow-emerald-950/30 border border-emerald-300/40 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-signal-400">
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.361a9.926 9.926 0 0 0 4.843 1.262h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.083 4.92 9.91 9.91 0 0 0 12.031 2zm5.816 14.273c-.246.693-1.434 1.326-1.992 1.408-.51.076-1.156.108-1.865-.117-.43-.137-.982-.32-1.69-.625-2.974-1.283-4.916-4.277-5.064-4.475-.148-.197-1.209-1.609-1.209-3.068 0-1.46.764-2.178 1.035-2.475.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.045.912 2.193.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.302.309-.13.605.173.297.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.642-.074.173-.197.74-.863.938-1.159.197-.297.395-.247.666-.148.271.099 1.727.814 2.023.962.296.148.493.222.567.345.074.124.074.716-.172 1.409z"/>
+        </svg>
+    </a>
+
+    <!-- Minimalist Top Architectural Navigation Bar -->
+    <header id="main-nav-wrapper" class="w-full">
+        <div id="main-nav" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Left: Monogram & Location/Availability -->
+            <div class="flex items-center gap-3.5">
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <span class="w-8 h-8 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-300 dark:border-zinc-800 flex items-center justify-center font-mono text-xs font-semibold text-signal-teal dark:text-signal-400 group-hover:border-signal-500/60 transition-colors">
+                        AIM
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-semibold tracking-tight text-sm sm:text-base text-slate-900 dark:text-zinc-100 leading-none">
+                            Ahmed Izzet
+                        </span>
+                        <span class="font-mono text-[10px] text-slate-500 dark:text-zinc-500 mt-0.5 hidden sm:inline">
+                            CAIRO, EGYPT
+                        </span>
+                    </div>
+                </a>
+
+                <span class="hidden lg:inline-block h-4 w-px bg-slate-200 dark:bg-zinc-800"></span>
+            </div>
+
+            <!-- Right: Editorial Anchor Links, Theme Toggle & Command Palette Trigger -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <nav class="hidden lg:flex items-center gap-5 text-xs font-mono tracking-wide text-slate-500 dark:text-white">
+                    <a href="#work" class="hover:text-[#EEC278] transition-colors">WORK</a>
+                    <a href="#experience" class="hover:text-[#EEC278] transition-colors">EXPERIENCE</a>
+                    <a href="#contact" class="hover:text-[#EEC278] transition-colors">CONTACT</a>
+                </nav>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" type="button" aria-label="Toggle Light/Dark Theme" class="p-2 rounded-lg bg-slate-100/80 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 transition-colors">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-[#EEC278]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- Command Palette Shortcut Button -->
+                <button id="cmd-trigger-btn" type="button" aria-label="Open Command Menu" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100/80 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 transition-all">
+                    <svg class="w-3.5 h-3.5 text-[#EEC278]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <span class="hidden sm:inline">Jump</span>
+                    <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300">⌘K</kbd>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="h-16" aria-hidden="true"></div>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO & INTERACTIVE SYSTEM ARCHITECTURE INSPECTOR -->
+        <section class="pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-slate-200 dark:border-zinc-800">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+                <!-- Left 6 Columns: Engineering Thesis & Direct Links -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-slate-500 dark:text-zinc-400">
+                        <span class="text-signal-teal dark:text-signal-400 font-medium">FULL-STACK DEVELOPER</span>
+                        <span>/</span>
+                        <span>CAIRO, EGYPT &bull; REMOTE</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-[1.08]">
+                        Ahmed Izzet Mohammed
+                    </h1>
+
+                    <p class="text-base sm:text-[17px] text-slate-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+                        I turn business requirements into reliable software products. I build across the full stack—from user-facing interfaces and backend services to databases, integrations, and deployment—with a primary focus on <strong class="font-semibold text-slate-900 dark:text-zinc-200">React, Next.js, and TypeScript</strong>, alongside experience developing <strong class="font-semibold text-slate-900 dark:text-zinc-200">Flutter</strong> applications. I enjoy taking a practical problem from its requirements through to a working product.
+                    </p>
+
+                    <!-- Direct Action Links -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <a href="#work" class="px-5 py-3 rounded-lg bg-signal-500 hover:bg-signal-600 dark:hover:bg-signal-400 text-white dark:text-obsidian-950 font-semibold text-sm transition-all inline-flex items-center gap-2 shadow-sm">
+                            <span>Explore Selected Work</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                        <a href="#contact" class="px-5 py-3 rounded-lg bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-800 border border-slate-300 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 font-medium text-sm transition-all">
+                            Contact Me
+                        </a>
+                        <button id="print-cv-btn" type="button" class="px-5 py-3 rounded-lg bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-obsidian-800 border border-slate-300 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 font-medium text-sm transition-all inline-flex items-center gap-2">
+                            Print / Save Page <span aria-hidden="true">↓</span>
+                        </button>
+                        <button id="copy-hero-email" type="button" class="px-3.5 py-3 rounded-lg text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-signal-teal dark:hover:text-signal-400 transition-colors inline-flex items-center gap-2">
+                            <span>ahmed.izzet@o-aim.com</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Social & Engineering Profiles Strip -->
+                    <div class="pt-5 flex flex-wrap items-center gap-4 border-t border-slate-200 dark:border-zinc-800 font-mono text-xs text-slate-600 dark:text-zinc-400">
+                        <a href="https://github.com/ahmedizzet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-signal-teal dark:hover:text-signal-400 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            <span>github.com/ahmedizzet</span>
+                        </a>
+                        <span class="text-slate-300 dark:text-zinc-700">&bull;</span>
+                        <a href="https://www.linkedin.com/in/ahmed-abdallah93" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-signal-teal dark:hover:text-signal-400 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            <span>in/ahmed-abdallah93</span>
+                        </a>
+                        <span class="text-slate-300 dark:text-zinc-700">&bull;</span>
+                        <a href="https://wa.me/201080345871" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-signal-teal dark:hover:text-signal-400 transition-colors">
+                            <span>@a7med_izzet</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 6 Columns: Product Evidence -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-6 sm:p-7 shadow-xl dark:shadow-2xl">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">Live product experience</span>
+                            <span class="inline-flex items-center gap-2 font-mono text-[10px] text-[#D4A95E] dark:text-[#EEC278]"><span class="h-2 w-2 rounded-full bg-[#EEC278]"></span> IN USE</span>
+                        </div>
+                        <div class="mt-7 grid grid-cols-2 gap-4">
+                            <div class="rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 p-4">
+                                <div class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">400+</div>
+                                <div class="mt-1 text-xs text-slate-500 dark:text-zinc-400">Registered customers</div>
+                            </div>
+                            <div class="rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 p-4">
+                                <div class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">150+</div>
+                                <div class="mt-1 text-xs text-slate-500 dark:text-zinc-400">Completed bookings</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 font-mono text-[10px] text-slate-500 dark:text-zinc-500">Wheelz &mdash; live 2+ months, one operating location</p>
+                        <div class="mt-4 rounded-xl border border-slate-200 dark:border-zinc-800 p-4">
+                            <div class="text-sm font-semibold text-slate-900 dark:text-zinc-100">From business need to working product</div>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">I connect product requirements with practical implementation across frontend, backend, data, integrations, and user experience.</p>
+                        </div>
+                        <div class="mt-5 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                            <span class="rounded-md border border-slate-200 dark:border-zinc-800 px-2 py-1">WEB</span>
+                            <span class="rounded-md border border-slate-200 dark:border-zinc-800 px-2 py-1">BACKEND</span>
+                            <span class="rounded-md border border-slate-200 dark:border-zinc-800 px-2 py-1">DATABASES</span>
+                            <span class="rounded-md border border-slate-200 dark:border-zinc-800 px-2 py-1">MOBILE</span>
+                            <span class="rounded-md border border-slate-200 dark:border-zinc-800 px-2 py-1">INTEGRATIONS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SELECTED SYSTEMS / FEATURED PROJECTS -->
+        <section id="work" class="py-20 sm:py-24 border-b border-slate-200 dark:border-zinc-800">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs tracking-wider text-signal-teal dark:text-signal-400 uppercase">01 / Selected Work</span>
+                    <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+                        Selected Product Work
+                    </h2>
+                </div>
+
+            </div>
+
+            <!-- Case Studies Container -->
+            <div id="case-studies-container" class="space-y-10">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- 4. PROFESSIONAL EXPERIENCE (EXACOLOGY & KAWKAB ALFIKR) -->
+        <section id="experience" class="py-20 sm:py-24 border-b border-slate-200 dark:border-zinc-800">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4">
+                    <span class="font-mono text-xs tracking-wider text-signal-teal dark:text-signal-400 uppercase">02 / Professional Experience</span>
+                    <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+                        Software Engineering Roles
+                    </h2>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        Professional experience at Exacology, complemented by independently delivered product work shown above.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8 divide-y divide-slate-200 dark:divide-zinc-800 border-t border-b border-slate-200 dark:border-zinc-800">
+                    <!-- Role 2: Exacology -->
+                    <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                        <div class="sm:col-span-4 font-mono text-xs text-slate-500 dark:text-zinc-400 space-y-1">
+                            <div class="text-slate-900 dark:text-zinc-200 font-medium">OCT 2025 — PRESENT</div>
+                            <div class="font-semibold text-slate-700 dark:text-zinc-300">EXACOLOGY</div>
+                            <div class="text-signal-teal dark:text-signal-400">Contract / Part-time &bull; Remote</div>
+                            <div class="pt-1">
+                                <a href="https://www.psychometrica.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-600 dark:text-zinc-400 hover:text-signal-teal dark:hover:text-signal-400 underline underline-offset-4">
+                                    <span>www.psychometrica.org</span>
+                                    <span>&nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-8 space-y-3">
+                            <h3 class="font-display text-lg font-semibold text-slate-900 dark:text-zinc-100">
+                                Full Stack Mobile/Web Developer
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">Working as part of the engineering team on Psychometrica, contributing to web and mobile product development, backend and data-related tasks, feature implementation, and testing. My contributions are made within a team environment; proprietary implementation details are intentionally not disclosed in this portfolio.</p>
+                            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-slate-600 dark:text-zinc-400">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800">Web &amp; Mobile Development</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800">Backend Contributions</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800">Testing &amp; Debugging</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EDUCATION -->
+        <!-- <section id="education" class="py-16 sm:py-20 border-b border-slate-200 dark:border-zinc-800">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-4">
+                    <span class="font-mono text-xs tracking-wider text-signal-teal dark:text-signal-400 uppercase">04 / Education</span>
+                    <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">Academic Background</h2>
+                </div>
+                <div class="md:col-span-8 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900/70 p-6">
+                    <h3 class="font-display text-lg font-semibold text-slate-900 dark:text-zinc-100">BSc in Electronics Engineering</h3>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">University of Medical Sciences and Technology (UMST)</p>
+                    <p class="mt-3 inline-flex rounded-md bg-[#EEC278]/10 dark:bg-[#EEC278]/10 px-2.5 py-1 text-xs font-semibold text-[#D4A95E] dark:text-[#EEC278]">First Class Honours</p>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- 6. CONTACT -->
+        <section id="contact" class="py-20 sm:py-28">
+            <div class="relative isolate overflow-hidden rounded-[2rem] border border-[#EEC278]/30 bg-gradient-to-br from-white via-[#EEC278]/10 to-white p-7 shadow-xl shadow-[#181C14]/5 dark:border-[#EEC278]/20 dark:from-obsidian-900 dark:via-obsidian-900 dark:to-obsidian-800 dark:shadow-black/20 sm:p-10 lg:p-14">
+                <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#EEC278]/10 blur-3xl dark:bg-[#EEC278]/10"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-[#EEC278]/10 blur-3xl dark:bg-[#EEC278]/10"></div>
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Contact details -->
+                <div class="lg:col-span-12 space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-2 rounded-full border border-[#EEC278]/40 bg-white/70 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#D4A95E] dark:border-[#EEC278]/30 dark:bg-obsidian-950/50 dark:text-[#EEC278]">04 / Get in touch</span>
+                        <h2 class="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-5xl">
+                            Let&rsquo;s build something <span class="bg-gradient-to-r from-[#D4A95E] to-[#EEC278] bg-clip-text text-transparent dark:from-[#EEC278] dark:to-[#EEC278]">remarkable.</span>
+                        </h2>
+                        <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+                            Have a product to ship, a technical challenge to solve, or a team to join? I&rsquo;d love to hear what you&rsquo;re working on.
+                        </p>
+                        <a href="mailto:ahmed.izzet@o-aim.com" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#D4A95E] px-5 py-3 text-sm font-semibold text-obsidian-950 shadow-lg shadow-[#181C14]/15 transition-all hover:-translate-y-0.5 hover:bg-[#EEC278] focus:outline-none focus:ring-2 focus:ring-[#EEC278] focus:ring-offset-2 dark:bg-[#EEC278] dark:text-obsidian-950 dark:hover:bg-[#F1CB8A] dark:focus:ring-offset-obsidian-900">
+                            <span>Start a conversation</span>
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"></path></svg>
+                        </a>
+                    </div>
+
+                    <!-- Copy Email Card -->
+                    <div class="p-4 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-white/80 dark:border-white/10 flex items-center justify-between gap-3 shadow-sm">
+                        <div>
+                            <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500">Direct Email</span>
+                            <span class="font-mono text-sm text-slate-900 dark:text-zinc-100">ahmed.izzet@o-aim.com</span>
+                        </div>
+                        <button id="copy-contact-email-btn" type="button" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-obsidian-800 hover:bg-[#EEC278]/10 dark:hover:bg-[#EEC278]/10 border border-slate-200 dark:border-zinc-700 font-mono text-xs text-slate-800 dark:text-zinc-200 transition-colors inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-signal-teal dark:text-signal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <span id="copy-contact-label">Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Direct Social & WhatsApp Links -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-xs">
+                        <a href="https://wa.me/201080345871" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/70 dark:bg-white/[0.04] border border-white/80 dark:border-white/10 hover:border-[#EEC278] flex items-center justify-between text-slate-700 dark:text-zinc-300 transition-all hover:-translate-y-0.5">
+                            <span>WhatsApp</span>
+                            <span class="text-[#D4A95E] dark:text-[#EEC278]">&nearr;</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ahmed-abdallah93" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/70 dark:bg-white/[0.04] border border-white/80 dark:border-white/10 hover:border-[#EEC278] flex items-center justify-between text-slate-700 dark:text-zinc-300 transition-all hover:-translate-y-0.5">
+                            <span>LinkedIn</span>
+                            <span class="text-[#D4A95E] dark:text-[#EEC278]">&nearr;</span>
+                        </a>
+                        <a href="https://github.com/ahmedizzet" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/70 dark:bg-white/[0.04] border border-white/80 dark:border-white/10 hover:border-[#EEC278] flex items-center justify-between text-slate-700 dark:text-zinc-300 transition-all hover:-translate-y-0.5">
+                            <span>GitHub</span>
+                            <span class="text-[#D4A95E] dark:text-[#EEC278]">&nearr;</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-slate-200 dark:border-zinc-800 pt-8 pb-24 sm:pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500 dark:text-zinc-500">
+            <div>&copy; <span id="footer-year"></span> Ahmed Izzet Mohammed &mdash; CAIRO, EGYPT</div>
+            <div class="flex items-center gap-4">
+                <span>PRESS <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300">⌘K</kbd> OR <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300">/</kbd> TO NAVIGATE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ARCHITECTURE & SCHEMA MODAL -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+        <div class="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 shadow-2xl">
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-10 px-6 py-4 bg-slate-50/95 dark:bg-obsidian-950/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 font-mono text-xs">
+                    <span id="modal-index" class="text-signal-teal dark:text-signal-400 font-semibold">SYSTEM 01</span>
+                    <span class="text-slate-400 dark:text-zinc-600">/</span>
+                    <span id="modal-stack-line" class="text-slate-500 dark:text-zinc-400">NEXT.JS + SUPABASE RLS</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-signal-500 hover:bg-signal-600 dark:hover:bg-signal-400 text-white dark:text-obsidian-950 font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+                        <span>Visit Live</span>
+                        <span>&nearr;</span>
+                    </a>
+                    <button id="close-case-modal" type="button" aria-label="Close Architecture Modal" class="p-1.5 rounded-lg bg-white dark:bg-obsidian-900 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h3 id="case-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-50"></h3>
+                    <p id="case-modal-subtitle" class="mt-2 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed"></p>
+                </div>
+
+                <!-- Key System Pillars Strip -->
+                <div id="modal-benchmarks" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+                <!-- Architecture & Implementation Breakdown -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800">
+                        <h4 class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">System Architecture</h4>
+                        <p id="modal-constraint" class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800">
+                        <h4 class="font-mono text-[11px] uppercase tracking-wider text-signal-teal dark:text-signal-400 mb-1.5">Security &amp; Data Flow</h4>
+                        <p id="modal-tradeoff" class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Schema / Architecture Spec Snippet -->
+                <div>
+                    <div class="flex items-center justify-between px-4 py-2 rounded-t-lg bg-slate-100 dark:bg-obsidian-950 border border-b-0 border-slate-200 dark:border-zinc-800 font-mono text-[11px] text-slate-500 dark:text-zinc-400">
+                        <span id="modal-code-filename">schema.sql</span>
+                        <span class="text-signal-teal dark:text-signal-400">PROJECT DETAIL PREVIEW</span>
+                    </div>
+                    <pre class="p-4 rounded-b-lg bg-slate-900 dark:bg-[#0A0C08] border border-slate-200 dark:border-zinc-800 font-mono text-xs text-zinc-200 overflow-x-auto leading-relaxed"><code id="modal-code-block"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREENSHOT LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+        <button id="lb-close" type="button" aria-label="Close screenshot viewer" class="absolute top-4 right-4 p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-signal-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <button id="lb-prev" type="button" aria-label="Previous screenshot" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-signal-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button id="lb-next" type="button" aria-label="Next screenshot" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-signal-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+        <figure class="w-full max-w-5xl">
+            <div class="screenshot-viewer-frame">
+                <img id="lb-img" src="" alt="" class="screenshot-viewer-image">
+            </div>
+            <div id="lb-missing" style="display:none" class="flex-col items-center justify-center gap-1 h-64 rounded-lg border border-dashed border-white/20 font-mono text-xs text-zinc-400 text-center">
+                <span>Screenshot not added yet</span>
+                <span id="lb-missing-path" class="text-signal-400"></span>
+            </div>
+            <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-white">
+                <div>
+                    <span id="lb-title" class="font-display text-base font-semibold"></span>
+                    <span id="lb-caption" class="block text-sm text-zinc-400"></span>
+                </div>
+                <span id="lb-count" class="font-mono text-xs text-zinc-500"></span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <!-- COMMAND PALETTE MODAL (⌘K or /) -->
+    <div id="command-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 px-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Quick Navigation Command Menu">
+        <div class="w-full max-w-lg rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-zinc-800 flex items-center gap-3">
+                <svg class="w-4 h-4 text-signal-teal dark:text-signal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" id="cmd-search-input" placeholder="Jump to project, section, or action..." class="w-full bg-transparent text-sm text-slate-900 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none font-mono">
+                <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-100 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400">ESC</kbd>
+            </div>
+            <div id="cmd-results-list" class="max-h-72 overflow-y-auto p-2 divide-y divide-slate-100 dark:divide-zinc-800/60">
+                <!-- Commands injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        // 2. FEATURED PROJECTS (WHEELZ, PSYCHOMETRICA, AND MAZRAI)
+        const caseStudies = [
+            {
+                id: 'wheelz',
+                categories: ['fullstack'],
+                index: 'SYSTEM 01',
+                domain: 'wheelz.sa',
+                liveUrl: 'https://www.wheelz.sa',
+                role: 'Independent Project · Full-Stack Developer',
+                title: 'Wheelz — Customer Booking & Operations Platform',
+                stackLine: 'NEXT.JS • REACT.JS • TYPESCRIPT • SUPABASE (RLS) • TAILWIND CSS • RBAC • SMS OTP',
+                summary: 'Designed and built a customer booking and business-operations product for a mobile car-wash service. I handled the product architecture, interface, backend, database, authentication, payment integration, admin CMS, driver portal, third-party integrations, and UI/UX.',
+                pillars: [
+                    { label: 'STATUS', value: 'Live 2+ months' },
+                    { label: 'OPERATIONS', value: '1 location · 1 driver' },
+                    { label: 'ROLES', value: 'Customer · Admin · Driver' }
+                ],
+                architectureDetail: 'The product brings together customer booking, business administration, and driver workflows. The customer experience supports booking and account flows; the admin area supports operational management; and the driver portal supports assigned work. Since launch it has reached 400+ registered customers and 150+ completed bookings at one operating location.',
+                securityDetail: 'My responsibilities covered authentication and authorization, payment integration, data modeling, backend workflows, and the integration of the customer, administration, and driver-facing parts of the product.',
+                codeFilename: 'wheelz_rls_policies.sql',
+                codeSnippet: `-- Role-scoped Supabase RLS policies for Wheelz bookings
+ALTER TABLE public.bookings ENABLE ROW LEVEL SECURITY;
+
+-- Drivers can only see jobs assigned to them
+CREATE POLICY "drivers_view_assigned_jobs" ON public.bookings
+  FOR SELECT USING (
+    driver_id = (auth.jwt() ->> 'sub')::uuid
+    AND tenant_id = (auth.jwt() ->> 'tenant_id')::uuid
+  );
+
+-- Customers can read their own bookings...
+CREATE POLICY "customers_view_own_bookings" ON public.bookings
+  FOR SELECT USING (
+    customer_id = (auth.jwt() ->> 'sub')::uuid
+    AND tenant_id = (auth.jwt() ->> 'tenant_id')::uuid
+  );
+
+-- ...and create bookings only for themselves
+CREATE POLICY "customers_create_own_bookings" ON public.bookings
+  FOR INSERT WITH CHECK (
+    customer_id = (auth.jwt() ->> 'sub')::uuid
+    AND tenant_id = (auth.jwt() ->> 'tenant_id')::uuid
+  );`,
+                previewModes: ['Customer & Driver', 'Admin CMS'],
+                activePreview: 0,
+                // Maps preview tab index -> index in `shots` (falls back to the schematic if the file is missing)
+                previewShots: { 1: 0 },
+                shotsLabel: 'Admin panel screenshots',
+                // Drop your images into /assets and match these filenames (or edit the paths)
+                shots: [
+                    { src: 'assets/wheelz-admin-dashboard.png', title: 'Admin dashboard', caption: 'Daily bookings and revenue at a glance.', alt: 'Wheelz admin dashboard showing bookings and revenue overview' },
+                    { src: 'assets/wheelz-admin-bookings.png', title: 'Bookings management', caption: 'Assign drivers and track every booking through its status.', alt: 'Wheelz admin bookings table with status and driver assignment' },
+                    { src: 'assets/wheelz-admin-crm.png', title: 'CRM & analytics', caption: 'Manage customer relationships and analyze business performance.', alt: 'Wheelz admin CRM view with analytics' }
+                ]
+            },
+            {
+                id: 'mazrai',
+                categories: ['fullstack'],
+                index: 'SYSTEM 02',
+                domain: 'mazrai.com',
+                liveUrl: 'https://mazrai.com',
+                role: 'Independent Project · Full-Stack Developer',
+                title: 'Mazrai — Business Website & Admin Panel',
+                stackLine: 'NEXT.JS • REACT • TYPESCRIPT • SUPABASE • TAILWIND CSS',
+                summary: 'An independently developed business website that presents the offering, explains its features, and captures enquiries from prospective customers, with an admin panel behind it for managing the site. I handled the project end to end, from architecture and UI/UX through implementation, data integration, deployment, and testing.',
+                pillars: [
+                    { label: 'PURPOSE', value: 'Business presentation' },
+                    { label: 'CONVERSION', value: 'Lead capture' },
+                    { label: 'SURFACES', value: 'Public site + admin' }
+                ],
+                architectureDetail: 'The public site is a lead-generation experience: it presents the business and its offering, explains key features, and provides contact and enquiry forms for interested prospects. Behind it, an admin panel lets the team manage the site and the enquiries it receives.',
+                securityDetail: 'I worked across the full delivery process, including product architecture, frontend and backend implementation, database integration, authentication and security considerations, UI/UX, Linux VPS deployment, and testing.',
+                codeFilename: 'Project overview',
+                codeSnippet: `Business website · Admin panel · Lead capture form`,
+                previewModes: ['Website Overview'],
+                activePreview: 0,
+                previewShots: { 0: 0 },
+                shotsLabel: 'Admin panel screenshots',
+                shots: [
+                    { src: 'assets/mazrai-admin-dashboard.png', title: 'Admin dashboard', caption: 'Overview of the site and incoming enquiries.', alt: 'Mazrai admin panel dashboard' },
+                    { src: 'assets/mazrai-admin-products.png', title: 'Products', caption: 'Manage the product catalog and inventory.', alt: 'Mazrai admin panel products view' }
+                ]
+            },
+            {
+                id: 'aim-assistant',
+                categories: ['mobile'],
+                index: 'SYSTEM 03',
+                domain: 'aim-murex.vercel.app',
+                liveUrl: 'https://aim-murex.vercel.app',
+                role: 'Mobile & Web Developer',
+                title: 'AIM — A.I Visual Assistant & Product Showcase',
+                stackLine: 'FLUTTER (DART) • GOOGLE GEMINI API • TEXT-TO-SPEECH • HTML5/CSS3/JS • VERCEL',
+                summary: 'Assistive Flutter mobile application integrating Google’s Gemini API, live camera hardware capture, and text-to-speech synthesis to deliver real-time audio descriptions of physical surroundings for visually impaired users, paired with a high-performance Vercel showcase.',
+                pillars: [
+                    { label: 'MULTIMODAL AI', value: 'Google Gemini API' },
+                    { label: 'ACCESSIBILITY', value: 'Camera + Live TTS' },
+                    { label: 'WEB SHOWCASE', value: 'Vercel Edge' }
+                ],
+                architectureDetail: 'Dual-deliverable product: a cross-platform Flutter application orchestrating camera frame capture -> Gemini multimodal vision inference -> native Text-to-Speech narration, alongside a lightweight, accessible HTML5/CSS3/JS landing page on Vercel.',
+                securityDetail: 'Designed around accessibility-first interaction patterns (voice-guided triggers, zero-clutter auditory feedback) and optimized frame compression for low-latency mobile inference.',
+                codeFilename: 'lib/services/vision_narrator.dart',
+                codeSnippet: `// Flutter Camera -> Gemini Multimodal -> Text-to-Speech Pipeline
+class VisionNarratorService {
+  final GenerativeModel _gemini;
+  final FlutterTts _tts;
+
+  VisionNarratorService(this._gemini, this._tts);
+
+  Future<void> describeSurroundings(Uint8List jpegFrame) async {
+    final prompt = TextPart('Describe obstacles, text, and surroundings concisely for a blind user.');
+    final image = DataPart('image/jpeg', jpegFrame);
+    final response = await _gemini.generateContent([Content.multi([prompt, image])]);
+    if (response.text != null) await _tts.speak(response.text!);
+  }
+}`,
+                previewModes: ['Flutter AI App', 'Landing Showcase'],
+                activePreview: 0
+            },
+            {
+                id: 'psychometrica',
+                categories: ['fullstack', 'mobile'],
+                index: 'SYSTEM 04',
+                domain: 'psychometrica.org',
+                liveUrl: 'https://www.psychometrica.org',
+                role: 'Full Stack Mobile/Web Developer · Exacology',
+                title: 'Psychometrica — Digital Assessment Platform',
+                stackLine: 'PROFESSIONAL EXPERIENCE • EXACOLOGY',
+                summary: 'Contributed to Psychometrica as part of the Exacology engineering team: web and mobile product development, backend functionality, data-related tasks, and testing.',
+                pillars: [
+                    { label: 'CONTEXT', value: 'Team contribution' },
+                    { label: 'SCOPE', value: 'Web & mobile product' },
+                    { label: 'FOCUS', value: 'Product delivery' }
+                ],
+                architectureDetail: 'I worked as a member of the engineering team, implementing assigned features and collaborating across product areas.',
+                securityDetail: 'Completed as part of my employment at Exacology. Implementation details are confidential and not shared here.',
+                codeFilename: 'Confidential project',
+                codeSnippet: `Project implementation details are confidential.`,
+                previewModes: ['Project Overview'],
+                activePreview: 0
+            }
+        ];
+
+        let activeProjectFilter = 'all';
+
+        // Preview panel: real screenshot when available, schematic mock as fallback
+        function buildInteractivePreviewHTML(study) {
+            const base = buildBasePreviewHTML(study);
+            const shotIdx = study.previewShots ? study.previewShots[study.activePreview] : undefined;
+            if (shotIdx === undefined || !study.shots || !study.shots[shotIdx]) return base;
+            const shot = study.shots[shotIdx];
+            return `
+                <div class="w-full">
+                    <button type="button" onclick="openLightbox('${study.id}', ${shotIdx})" class="screenshot-preview-frame hover:border-signal-500/60 focus:outline-none focus:ring-2 focus:ring-signal-400" aria-label="Enlarge screenshot: ${shot.title}">
+                        <img src="${shot.src}" alt="${shot.alt}" loading="lazy" decoding="async" width="1600" height="1000"
+                             class="screenshot-preview-image"
+                             onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='block'">
+                    </button>
+                    <div style="display:none">${base}</div>
+                </div>
+            `;
+        }
+
+        // Screenshot gallery under each case study
+        function buildShotsGallery(study) {
+            if (!study.shots || !study.shots.length) return '';
+            return `
+                <div class="border-t border-slate-200 dark:border-zinc-800 p-6 sm:p-8">
+                    <div class="mb-4 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                        <span>${study.shotsLabel || 'Screenshots'}</span>
+                        <span>Click to enlarge</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        ${study.shots.map((shot, i) => `
+                            <figure>
+                                <button type="button" onclick="openLightbox('${study.id}', ${i})" aria-label="Enlarge screenshot: ${shot.title}"
+                                        class="screenshot-gallery-frame hover:border-signal-500/60 focus:outline-none focus:ring-2 focus:ring-signal-400">
+                                    <img src="${shot.src}" alt="${shot.alt}" loading="lazy" decoding="async" width="1600" height="1000"
+                                         class="screenshot-gallery-image"
+                                         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                                    <div style="display:none" class="absolute inset-0 flex-col items-center justify-center gap-1 p-3 text-center font-mono text-[10px] text-slate-400 dark:text-zinc-500">
+                                        <span>Add screenshot</span>
+                                        <span class="text-signal-teal dark:text-signal-400 break-all">${shot.src}</span>
+                                    </div>
+                                </button>
+                                <figcaption class="mt-2">
+                                    <div class="text-xs font-semibold text-slate-900 dark:text-zinc-100">${shot.title}</div>
+                                    <div class="text-[11px] leading-snug text-slate-500 dark:text-zinc-400">${shot.caption}</div>
+                                </figcaption>
+                            </figure>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Lightbox
+        let lbState = { id: null, idx: 0 };
+        function renderLightbox() {
+            const study = caseStudies.find(c => c.id === lbState.id);
+            if (!study || !study.shots) return;
+            const shot = study.shots[lbState.idx];
+            const img = document.getElementById('lb-img');
+            const missing = document.getElementById('lb-missing');
+            img.style.display = '';
+            missing.style.display = 'none';
+            img.onerror = () => {
+                img.style.display = 'none';
+                missing.style.display = 'flex';
+                document.getElementById('lb-missing-path').textContent = shot.src;
+            };
+            img.src = shot.src;
+            img.alt = shot.alt;
+            document.getElementById('lb-title').textContent = shot.title;
+            document.getElementById('lb-caption').textContent = shot.caption;
+            document.getElementById('lb-count').textContent = `${study.title.split(' — ')[0]} · ${lbState.idx + 1} / ${study.shots.length}`;
+            const multi = study.shots.length > 1;
+            document.getElementById('lb-prev').style.display = multi ? '' : 'none';
+            document.getElementById('lb-next').style.display = multi ? '' : 'none';
+        }
+        function openLightbox(id, idx) {
+            lbState = { id, idx };
+            renderLightbox();
+            const box = document.getElementById('lightbox');
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('lb-close').focus();
+        }
+        function closeLightbox() {
+            const box = document.getElementById('lightbox');
+            if (box.classList.contains('hidden')) return;
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        function stepLightbox(dir) {
+            const study = caseStudies.find(c => c.id === lbState.id);
+            if (!study || !study.shots) return;
+            lbState.idx = (lbState.idx + dir + study.shots.length) % study.shots.length;
+            renderLightbox();
+        }
+
+        function buildBasePreviewHTML(study) {
+            const mode = study.activePreview;
+
+            if (study.id === 'wheelz') {
+                if (mode === 0) {
+                    return `
+                        <div class="mx-auto w-64 rounded-[1.6rem] bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 p-3.5 shadow-lg">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 dark:text-zinc-500 pb-2">
+                                <span>WHEELZ.SA</span>
+                                <span class="text-signal-teal dark:text-signal-400">SMS OTP VERIFIED</span>
+                            </div>
+                            <div class="rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 p-3.5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 rounded bg-signal-500/15 font-mono text-[10px] text-signal-teal dark:text-signal-400">DRIVER PORTAL</span>
+                                    <span class="font-mono text-xs font-semibold text-slate-900 dark:text-zinc-100">SAR 85.00</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-900 dark:text-zinc-100">Full Exterior &amp; Steam Wash</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">Live GPS Pin &bull; Due Amount Synced</div>
+                                </div>
+                                <div class="p-2 rounded-lg bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 font-mono text-[10px] flex justify-between">
+                                    <span class="text-slate-500 dark:text-zinc-500">Policy</span>
+                                    <span class="text-signal-teal dark:text-signal-400">JWT + Supabase RLS</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="w-full rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+                        <div class="px-3.5 py-2 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                            <span>ADMIN.WHEELZ.SA</span>
+                            <span class="text-signal-teal dark:text-signal-400">MULTI-TENANT RBAC</span>
+                        </div>
+                        <div class="p-4 space-y-2.5 font-mono text-[11px]">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="p-2 rounded bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800">
+                                    <div class="text-[9px] text-slate-400 dark:text-zinc-500">BOOKINGS</div>
+                                    <div class="text-xs font-semibold text-slate-900 dark:text-zinc-100 mt-0.5">Dynamic</div>
+                                </div>
+                                <div class="p-2 rounded bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800">
+                                    <div class="text-[9px] text-slate-400 dark:text-zinc-500">FINANCE</div>
+                                    <div class="text-xs font-semibold text-signal-teal dark:text-signal-400 mt-0.5">Reconciled</div>
+                                </div>
+                                <div class="p-2 rounded bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800">
+                                    <div class="text-[9px] text-slate-400 dark:text-zinc-500">INVENTORY</div>
+                                    <div class="text-xs font-semibold text-slate-900 dark:text-zinc-100 mt-0.5">Tracked</div>
+                                </div>
+                            </div>
+                            <div class="p-2.5 rounded bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 text-[10px] text-slate-600 dark:text-zinc-400">
+                                Modules: Customers &bull; Employees &bull; Fleet &bull; Ledger
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (study.id === 'psychometrica') {
+                return `
+                    <div class="w-full rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 overflow-hidden shadow-sm p-6">
+                        <div class="font-mono text-[10px] uppercase tracking-wider text-signal-teal dark:text-signal-400">Team contribution</div>
+                        <div class="mt-3 text-lg font-semibold text-slate-900 dark:text-zinc-100">Web &amp; mobile product development</div>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">Contributed features and collaborated with the engineering team.</p>
+                    </div>
+                `;
+            }
+
+            if (study.id === 'mazrai') {
+                return `
+                    <div class="w-full rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 overflow-hidden shadow-sm p-5">
+                        <div class="font-mono text-[10px] uppercase tracking-wider text-signal-teal dark:text-signal-400">MAZRAI.COM</div>
+                        <div class="mt-4 text-lg font-semibold text-slate-900 dark:text-zinc-100">Business presentation</div>
+                        <div class="mt-2 text-sm text-slate-500 dark:text-zinc-400">Product information, feature highlights, and enquiry capture.</div>
+                        <div class="mt-5 rounded-lg border border-slate-200 dark:border-zinc-800 p-3 text-xs text-slate-600 dark:text-zinc-400">Interested customer → Contact / enquiry form</div>
+                    </div>
+                `;
+            }
+
+            // AIM A.I Visual Assistant
+            if (mode === 0) {
+                return `
+                    <div class="mx-auto w-64 rounded-[1.6rem] bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 p-3.5 shadow-lg">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 dark:text-zinc-500 pb-2">
+                            <span>AIM FLUTTER</span>
+                            <span class="text-signal-teal dark:text-signal-400">GEMINI VISION</span>
+                        </div>
+                        <div class="rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 p-3.5 space-y-2.5">
+                            <div class="text-xs font-semibold text-slate-900 dark:text-zinc-100">Real-Time Surroundings Narrator</div>
+                            <div class="text-[11px] text-slate-500 dark:text-zinc-400">Camera Capture &rarr; Gemini API &rarr; Instant Text-to-Speech audio feedback.</div>
+                            <div class="py-1.5 rounded bg-signal-500/15 border border-signal-500/40 text-center font-mono text-[10px] text-signal-teal dark:text-signal-400">
+                                ACCESSIBILITY AUDIO ACTIVE
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="w-full rounded-xl bg-white dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+                    <div class="px-3.5 py-2 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                        <span>AIM-MUREX.VERCEL.APP</span>
+                        <span class="text-signal-teal dark:text-signal-400">LIGHTWEIGHT WEB</span>
+                    </div>
+                    <div class="p-4 space-y-2 font-mono text-[11px]">
+                        <div class="p-2.5 rounded bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 flex justify-between">
+                            <span class="text-slate-700 dark:text-zinc-300">Stack</span>
+                            <span class="text-signal-teal dark:text-signal-400">HTML5 / CSS3 / JS</span>
+                        </div>
+                        <div class="p-2.5 rounded bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-zinc-800 flex justify-between">
+                            <span class="text-slate-700 dark:text-zinc-300">Focus</span>
+                            <span class="text-slate-600 dark:text-zinc-400">Accessibility &amp; Fast Load</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCaseStudies() {
+            const container = document.getElementById('case-studies-container');
+            const filtered = activeProjectFilter === 'all'
+                ? caseStudies
+                : caseStudies.filter(s => s.categories.includes(activeProjectFilter));
+
+            container.innerHTML = filtered.map((study) => {
+                const realIdx = caseStudies.findIndex(item => item.id === study.id);
+                return `
+                <article class="rounded-xl bg-white dark:bg-obsidian-900/80 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-colors overflow-hidden shadow-sm dark:shadow-none">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Left 7 Columns: Narrative & Actions -->
+                        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="text-signal-teal dark:text-signal-400 font-semibold">${study.index}</span>
+                                        <span class="text-slate-300 dark:text-zinc-700">/</span>
+                                        <span class="text-slate-500 dark:text-zinc-400">${study.role}</span>
+                                    </div>
+                                    <a href="${study.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-600 dark:text-zinc-300 hover:text-signal-teal dark:hover:text-signal-400 underline underline-offset-4 transition-colors">
+                                        <span>${study.domain}</span>
+                                        <span>&nearr;</span>
+                                    </a>
+                                </div>
+
+                                <h3 class="font-display text-2xl sm:text-[1.7rem] font-bold tracking-tight text-slate-900 dark:text-zinc-50">
+                                    ${study.title}
+                                </h3>
+
+                                <div class="font-mono text-[11px] text-signal-teal dark:text-signal-400 tracking-wide">
+                                    ${study.stackLine}
+                                </div>
+
+                                <p class="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-400 leading-relaxed">
+                                    ${study.summary}
+                                </p>
+                            </div>
+
+                            <div class="space-y-5 pt-2">
+                                <!-- Key System Pillars -->
+                                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-zinc-800">
+                                    ${study.pillars.map(p => `
+                                        <div>
+                                            <div class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">${p.value}</div>
+                                            <div class="font-mono text-[10px] text-slate-400 dark:text-zinc-500 mt-0.5">${p.label}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <!-- Action Buttons: Architecture/Schema Modal + Live Link -->
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button type="button" onclick="openCaseModal(${realIdx})" class="px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-obsidian-800 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-300 dark:border-zinc-700 font-mono text-xs text-slate-900 dark:text-zinc-100 transition-colors inline-flex items-center gap-2">
+                                        <span>Project Details</span>
+                                        <svg class="w-3.5 h-3.5 text-signal-teal dark:text-signal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                    </button>
+                                    <a href="${study.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-signal-500/60 font-mono text-xs text-slate-700 dark:text-zinc-300 hover:text-signal-teal dark:hover:text-signal-400 transition-colors inline-flex items-center gap-1.5">
+                                        <span>Open Live Project</span>
+                                        <span>&nearr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 5 Columns: Interactive Surface Preview Panel -->
+                        <div class="lg:col-span-5 bg-slate-50 dark:bg-obsidian-950/80 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-zinc-800 p-6 flex flex-col justify-between gap-5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500">System Surface</span>
+                                <div class="inline-flex rounded-lg bg-slate-200/70 dark:bg-obsidian-900 p-0.5 border border-slate-300/70 dark:border-zinc-800">
+                                    ${study.previewModes.map((modeLabel, mIdx) => `
+                                        <button type="button" onclick="switchStudyPreview(${realIdx}, ${mIdx})" class="px-2.5 py-1 rounded-md font-mono text-[10px] transition-colors ${
+                                            study.activePreview === mIdx
+                                                ? 'bg-white dark:bg-white/10 text-slate-900 dark:text-zinc-100 font-medium shadow-2xs'
+                                                : 'text-slate-500 dark:text-zinc-500 hover:text-slate-800 dark:hover:text-zinc-300'
+                                        }">
+                                            ${modeLabel}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="flex-1 flex items-center justify-center py-2">
+                                ${buildInteractivePreviewHTML(study)}
+                            </div>
+                        </div>
+                    </div>
+                    ${buildShotsGallery(study)}
+                </article>
+            `}).join('');
+        }
+
+        function switchStudyPreview(studyIdx, modeIdx) {
+            caseStudies[studyIdx].activePreview = modeIdx;
+            renderCaseStudies();
+        }
+
+        // 3. ARCHITECTURE & SCHEMA MODAL
+        function openCaseModal(idx) {
+            const study = caseStudies[idx];
+            if (!study) return;
+
+            document.getElementById('modal-index').textContent = study.index;
+            document.getElementById('modal-stack-line').textContent = study.stackLine;
+            document.getElementById('modal-live-link').href = study.liveUrl;
+            document.getElementById('case-modal-title').textContent = study.title;
+            document.getElementById('case-modal-subtitle').textContent = study.summary;
+            document.getElementById('modal-constraint').textContent = study.architectureDetail;
+            document.getElementById('modal-tradeoff').textContent = study.securityDetail;
+            document.getElementById('modal-code-filename').textContent = study.codeFilename;
+            document.getElementById('modal-code-block').textContent = study.codeSnippet;
+
+            document.getElementById('modal-benchmarks').innerHTML = study.pillars.map(p => `
+                <div class="p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800">
+                    <div class="font-mono text-[10px] text-slate-400 dark:text-zinc-500">${p.label}</div>
+                    <div class="font-mono text-sm font-semibold text-signal-teal dark:text-signal-400 mt-0.5">${p.value}</div>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('case-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseModal() {
+            const modal = document.getElementById('case-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 4. COMMAND PALETTE (⌘K OR /)
+        const projectIdx = (id) => caseStudies.findIndex(c => c.id === id);
+        const commandItems = [
+            { label: 'Jump to Selected Work', hint: '#work', action: () => { window.location.hash = 'work'; } },
+            { label: 'Jump to Experience (Exacology)', hint: '#experience', action: () => { window.location.hash = 'experience'; } },
+            { label: 'Jump to Contact', hint: '#contact', action: () => { window.location.hash = 'contact'; } },
+            { label: 'Toggle Light / Dark Theme', hint: 'THEME', action: () => { toggleColorTheme(); } },
+            { label: 'Copy Email (ahmed.izzet@o-aim.com)', hint: 'EMAIL', action: () => { copyTextToClipboard('ahmed.izzet@o-aim.com', 'Copied ahmed.izzet@o-aim.com'); } },
+            { label: 'Open WhatsApp (@a7med_izzet)', hint: 'WHATSAPP', action: () => { window.open('https://wa.me/201080345871', '_blank', 'noopener'); } },
+            { label: 'View Wheelz Case Study', hint: 'PROJECT', action: () => { openCaseModal(projectIdx('wheelz')); } },
+            { label: 'View Wheelz Admin Screenshots', hint: 'SCREENSHOTS', action: () => { openLightbox('wheelz', 0); } },
+            { label: 'View Mazrai Case Study', hint: 'PROJECT', action: () => { openCaseModal(projectIdx('mazrai')); } },
+            { label: 'View Mazrai Admin Screenshots', hint: 'SCREENSHOTS', action: () => { openLightbox('mazrai', 0); } },
+            { label: 'View AIM Visual Assistant', hint: 'PROJECT', action: () => { openCaseModal(projectIdx('aim-assistant')); } },
+            { label: 'View Psychometrica Experience', hint: 'PROJECT', action: () => { openCaseModal(projectIdx('psychometrica')); } }
+        ];
+
+        function openCommandPalette() {
+            const palette = document.getElementById('command-palette');
+            const input = document.getElementById('cmd-search-input');
+            palette.classList.remove('hidden');
+            palette.classList.add('flex');
+            input.value = '';
+            renderCommandList('');
+            setTimeout(() => input.focus(), 20);
+        }
+
+        function closeCommandPalette() {
+            const palette = document.getElementById('command-palette');
+            palette.classList.add('hidden');
+            palette.classList.remove('flex');
+        }
+
+        function renderCommandList(query) {
+            const list = document.getElementById('cmd-results-list');
+            const q = query.trim().toLowerCase();
+            const matches = commandItems.filter(item => item.label.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q));
+
+            if (matches.length === 0) {
+                list.innerHTML = `<div class="p-4 font-mono text-xs text-slate-400 dark:text-zinc-500 text-center">No matching commands</div>`;
+                return;
+            }
+
+            list.innerHTML = matches.map((item, i) => `
+                <button type="button" data-cmd-idx="${i}" class="cmd-option w-full px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 flex items-center justify-between text-left transition-colors group">
+                    <span class="text-xs sm:text-sm text-slate-800 dark:text-zinc-200 group-hover:text-signal-teal dark:group-hover:text-signal-400 transition-colors">${item.label}</span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-obsidian-950 border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-500">${item.hint}</span>
+                </button>
+            `).join('');
+
+            list.querySelectorAll('.cmd-option').forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    closeCommandPalette();
+                    matches[idx].action();
+                });
+            });
+        }
+
+        // 5. THEME TOGGLE, TOASTS & CLIPBOARD
+        function toggleColorTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            try {
+                localStorage.setItem('ai_portfolio_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            showToast(isDark ? 'Switched to Dark Obsidian theme' : 'Switched to Light Editorial theme');
+        }
+
+        function showToast(text, isError = false) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-lg border font-mono text-xs shadow-xl transition-all duration-200 translate-y-2 opacity-0 flex items-center gap-2 ${
+                isError
+                    ? 'bg-white dark:bg-obsidian-900 border-rose-500/50 text-rose-600 dark:text-rose-300'
+                    : 'bg-white dark:bg-obsidian-900 border-signal-500/50 text-slate-900 dark:text-zinc-100'
+            }`;
+            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isError ? 'bg-rose-500' : 'bg-signal-500'}"></span><span>${text}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 220);
+            }, 2800);
+        }
+
+        function copyTextToClipboard(text, toastMessage) {
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast(toastMessage);
+            } catch (err) {
+                showToast('Email: ' + text);
+            } finally {
+                document.body.removeChild(helper);
+            }
+        }
+
+        // 7. INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const navWrapper = document.getElementById('main-nav-wrapper');
+            const mainNav = document.getElementById('main-nav');
+            const updateNavOnScroll = () => {
+                const isScrolled = window.scrollY > 20;
+                navWrapper.classList.toggle('scrolled', isScrolled);
+                mainNav.classList.toggle('scrolled', isScrolled);
+            };
+            window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+            updateNavOnScroll();
+
+            // Theme toggle listener
+            document.getElementById('theme-toggle-btn').addEventListener('click', toggleColorTheme);
+
+            // Render Featured Projects
+            renderCaseStudies();
+
+            // Screenshot lightbox
+            document.getElementById('lb-close').addEventListener('click', closeLightbox);
+            document.getElementById('lb-prev').addEventListener('click', () => stepLightbox(-1));
+            document.getElementById('lb-next').addEventListener('click', () => stepLightbox(1));
+            document.getElementById('lightbox').addEventListener('click', (e) => {
+                if (e.target.id === 'lightbox') closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('lightbox').classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowLeft') stepLightbox(-1);
+                else if (e.key === 'ArrowRight') stepLightbox(1);
+            });
+
+            // Case Study Modal close handlers
+            document.getElementById('close-case-modal').addEventListener('click', closeCaseModal);
+            document.getElementById('case-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'case-modal') closeCaseModal();
+            });
+
+            // Command Palette triggers & keyboard shortcuts
+            document.getElementById('cmd-trigger-btn').addEventListener('click', openCommandPalette);
+            document.getElementById('command-palette').addEventListener('click', (e) => {
+                if (e.target.id === 'command-palette') closeCommandPalette();
+            });
+            document.getElementById('cmd-search-input').addEventListener('input', (e) => {
+                renderCommandList(e.target.value);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const tag = document.activeElement?.tagName;
+                const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    const palette = document.getElementById('command-palette');
+                    palette.classList.contains('hidden') ? openCommandPalette() : closeCommandPalette();
+                } else if (!isTyping && e.key === '/') {
+                    e.preventDefault();
+                    openCommandPalette();
+                } else if (e.key === 'Escape') {
+                    closeCaseModal();
+                    closeCommandPalette();
+                }
+            });
+
+            // Email Copy Buttons
+            document.getElementById('copy-hero-email').addEventListener('click', () => {
+                copyTextToClipboard('ahmed.izzet@o-aim.com', 'Copied ahmed.izzet@o-aim.com');
+            });
+            document.getElementById('copy-contact-email-btn').addEventListener('click', () => {
+                copyTextToClipboard('ahmed.izzet@o-aim.com', 'Copied ahmed.izzet@o-aim.com');
+                const lbl = document.getElementById('copy-contact-label');
+                lbl.textContent = 'Copied';
+                setTimeout(() => { lbl.textContent = 'Copy'; }, 2000);
+            });
+
+            document.getElementById('print-cv-btn').addEventListener('click', () => {
+                window.print();
+            });
+
+        });
+    </script>
+</body>
+</html>
